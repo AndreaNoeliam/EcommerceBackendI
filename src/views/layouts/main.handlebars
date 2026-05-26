@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sürya E-Commerce Backend</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
+        
+        /* Ajuste del Header para distribuir Logo/Nav a la izquierda y Carrito a la derecha */
+        header { 
+            background: #333; 
+            color: #fff; 
+            padding: 15px 20px; 
+            margin-bottom: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-radius: 4px;
+        }
+        .nav-container { display: flex; align-items: center; gap: 20px; }
+        .brand-logo { color: #c5a059; font-weight: bold; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; margin-right: 10px; }
+        header a { color: #fff; text-decoration: none; font-weight: 500; }
+        header a:hover { color: #c5a059; }
+        
+        /* Contenedor del icono del carrito superior derecho */
+        .cart-icon-wrapper { 
+            position: relative; 
+            cursor: pointer; 
+            padding: 5px;
+        }
+        .cart-icon-wrapper i { font-size: 24px; color: #fff; transition: color 0.2s; }
+        .cart-icon-wrapper:hover i { color: #c5a059; }
+        
+        /* Globo rojo del contador de productos */
+        .cart-badge { 
+            position: absolute; 
+            top: -5px; 
+            right: -8px; 
+            background-color: #dc3545; 
+            color: white; 
+            border-radius: 50%; 
+            padding: 2px 6px; 
+            font-size: 11px; 
+            font-weight: bold; 
+            min-width: 15px; 
+            text-align: center; 
+        }
+
+        .grid { display: flex; flex-wrap: wrap; gap: 20px; }
+        .card { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 250px; }
+        .btn { background: #28a745; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-detail { background: #007bff; }
+        .pagination { margin-top: 20px; }
+        .pagination a { padding: 8px 16px; margin-right: 5px; background: #fff; border: 1px solid #ddd; text-decoration: none; color: #333; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <span class="brand-logo">Sürya</span>
+            <nav style="display: flex; gap: 15px;">
+                <a href="/products">Catálogo</a>
+                <a href="/realtimeproducts">Tiempo Real (WebSockets)</a>
+            </nav>
+        </div>
+        <a id="cart-nav-link" href="#" style="text-decoration: none; color: inherit;">
+            <div class="cart-icon-wrapper">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-counter" class="cart-badge">0</span>
+            </div>
+        </a>
+
+    </header>
+
+    {{{body}}}
+    <script src="/js/products.js"></script>
+</body>
+</html>

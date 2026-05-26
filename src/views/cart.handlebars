@@ -1,0 +1,43 @@
+<h1>Carrito de Compras</h1>
+<p><strong>ID de Consulta:</strong> {{cartId}}</p>
+
+<div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+    
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 2px solid #ddd; text-align: left;">
+                <th style="padding: 10px;">Producto / ID</th>
+                <th style="padding: 10px;">Precio Unitario</th>
+                <th style="padding: 10px;">Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each products}}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px;">
+                        {{#if this.product.title}}
+                            {{this.product.title}}
+                        {{else}}
+                            {{#if this.product}}
+                                Producto ID: {{this.product}}
+                            {{else}}
+                                {{this.id_prod}}
+                            {{/if}}
+                        {{/if}}
+                    </td>
+                    <td style="padding: 10px;">
+                        {{#if this.product.price}}
+                            ${{this.product.price}}
+                        {{else}}
+                            -
+                        {{/if}}
+                    </td>
+                    <td style="padding: 10px;">{{this.quantity}}</td>
+                </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+</div>
+<br>
+<a href="/products" class="btn btn-detail">Volver al catálogo</a>

@@ -1,0 +1,52 @@
+<h1>Panel en Tiempo Real (WebSockets)</h1>
+
+<div class="grid" id="products-container">
+    {{#each products}}
+        <div class="card" id="prod-{{this._id}}">
+            <h3>{{this.title}}</h3>
+            <p>{{this.description}}</p>
+            <p><strong>Precio:</strong> ${{this.price}}</p>
+            <p><small>ID: {{this._id}}</small></p>
+        </div>
+    {{/each}}
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+
+    // Escuchamos el evento disparado por las acciones CRUD desde los endpoints API
+    socket.on('product_updated', (data) => {
+        const container = document.getElementById('products-container');
+        
+        if (data.action === 'create') {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = `prod-${data.product._id}`;
+            card.innerHTML = `
+                <h3>${data.product.title}</h3>
+                <p>${data.product.description}</p>
+                <p><strong>Precio:</strong> $${data.product.price}</p>
+                <p><small>ID: ${data.product._id}</small></p>
+            `;
+            container.prepend(card);
+        } 
+        
+        else if (data.action === 'update') {
+            const card = document.getElementById(`prod-${data.product._id}`);
+            if (card) {
+                card.innerHTML = `
+                    <h3>${data.product.title}</h3>
+                    <p>${data.product.description}</p>
+                    <p><strong>Precio:</strong> $${data.product.price}</p>
+                    <p><small>ID: ${data.product._id}</small></p>
+                `;
+            }
+        } 
+        
+        else if (data.action === 'delete') {
+            const card = document.getElementById(`prod-${data.id}`);
+            if (card) card.remove();
+        }
+    });
+</script>
